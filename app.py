@@ -3,6 +3,28 @@ import pandas as pd
 import streamlit as st
 from datetime import date
 
+
+# ---------------- INIT DATABASE ---------------- #
+
+def init_db():
+    conn = sqlite3.connect("expenses.db", check_same_thread=False)
+    cursor = conn.cursor()
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS expenses (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        amount REAL,
+        category TEXT,
+        date TEXT
+    )
+    """)
+
+    conn.commit()
+    conn.close()
+
+# Call it once
+init_db()
+
 # ---------------- DATABASE FUNCTIONS ---------------- #
 
 def connect_db():
